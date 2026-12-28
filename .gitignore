@@ -1,2 +1,4 @@
 /.wrangler
 /node_modules
+# the full photo, the site only needs the cut up one
+/*-unsplash.jpg

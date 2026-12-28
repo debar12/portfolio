@@ -79,6 +79,12 @@ button,.button{min-width:114px;height:48px;padding:0 24px;margin-top:max(18px,ca
 button:hover,.button:hover{background:#fff}
 button:active,.button:active{background:#cfcfcd}
 
+/* one photo cut into pictures that stand behind each other. script.js moves the close ones more */
+.mountains{--w:max(107vw,115vh);--h:calc(var(--w)*.58);position:relative;z-index:-1;height:var(--h);margin-top:calc(28vh - var(--h));overflow:hidden;transition:opacity 1s}
+.mountains img{position:absolute;left:calc(50% - var(--w)*.507);bottom:calc(min(0px,59vh - var(--w)*.315) - 1vw);width:var(--w);transform-origin:50% calc(100% - var(--w)*.24)}
+.mountains.moving img{will-change:transform}
+@media(scripting:enabled){.mountains:not(.ready){opacity:0}}
+
 @media(max-width:1000px){
   :root{--u:min(1.35vw,1.6vh);--tall:2.4}
   .hand{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -91,6 +97,8 @@ button:active,.button:active{background:#cfcfcd}
   .screens{margin-top:30px}
   .screens figure,.screens figure+figure{grid-column:auto;display:block}
   .screens img,.screens figure+figure img{position:static;height:auto;aspect-ratio:1/var(--tall);object-fit:cover;object-position:0 0;border-radius:12px}
+  .mountains{--w:116vw;--h:142vw}
+  .mountains img{left:-8vw;bottom:-1vw;transform-origin:50% calc(100% - 58vw)}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

@@ -91,6 +91,62 @@ cards.forEach((card, i) => {
   card.addEventListener('pointerleave', () => (pics[i].style.objectPosition = ''));
 });
 
+// the mountains stand behind each other. the closer one is, the more it moves
+const view = document.querySelector('.mountains');
+const hills = [...view.querySelectorAll('img')]; // the sky is first, the closest hill is last
+
+const goal = { x: 0, y: 0, low: 0 };
+const eye = { x: 0, y: 0, low: 0.6 }; // goes after the goal, a little behind
+let looking = false;
+let seen;
+
+function look(now) {
+  const w = page.clientWidth;
+  const h = page.clientHeight;
+  const step = 1 - Math.exp(-Math.max(now - seen, 0) / 110);
+  seen = now;
+
+  goal.low = clamp(0, view.getBoundingClientRect().bottom / h - 1, 0.6); // how much is still below the screen
+  looking = false;
+  for (const k in goal) {
+    eye[k] += (goal[k] - eye[k]) * step;
+    if (Math.abs(goal[k] - eye[k]) > 0.0005) looking = true;
+  }
+
+  hills.forEach((hill, i) => {
+    const near = (i / (hills.length - 1)) ** 2;
+    const x = -eye.x * w * 0.024 * near;
+    const y = (eye.low * h * 0.2 - eye.y * w * 0.008) * near;
+    hill.style.transform = `translate(${x}px, ${y}px) scale(${1 + eye.low * near * 0.2})`;
+  });
+
+  view.classList.toggle('moving', looking);
+  if (looking) requestAnimationFrame(look);
+}
+
+function peek() {
+  if (looking || view.getBoundingClientRect().top > page.clientHeight) return;
+  looking = true;
+  seen = performance.now();
+  requestAnimationFrame(look);
+}
+
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  peek();
+  addEventListener('scroll', peek, { passive: true });
+  addEventListener('resize', peek);
+  addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'touch') return;
+    goal.x = (e.clientX / innerWidth) * 2 - 1;
+    goal.y = (e.clientY / innerHeight) * 2 - 1;
+    peek();
+  });
+}
+
+// they load late, so show them when all of them are there
+const loaded = (pic) => pic.complete || new Promise((done) => (pic.onload = pic.onerror = done));
+Promise.all(hills.map(loaded)).then(() => view.classList.add('ready'));
+
 // copy the address
 const button = document.querySelector('button');
 const address = document.querySelector('footer a');

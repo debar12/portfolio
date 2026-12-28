@@ -18,4 +18,4 @@ to put it on cloudflare:
 
 © 2026 donnierlime, all rights reserved. you can read the code, but don't copy it or use it for your own site. see [LICENSE](LICENSE).
 
-the font is [geist](https://github.com/vercel/geist-font), it has its own license.
+the font is [geist](https://github.com/vercel/geist-font), it has its own license. the mountains are made from a photo by slava auchynnikau on unsplash.
