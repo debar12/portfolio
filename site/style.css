@@ -1,0 +1,99 @@
+@font-face{font-family:Geist;src:url(fonts/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+
+:root{
+  color-scheme:dark;
+  --black:#0c0c0d;
+  --white:#f2f2f0;
+  --grey:#a2a2a2;
+  /* the big things grow with the window. low windows keep them smaller */
+  --u:min(1vw,1.6vh);
+  --side:28px;
+  --gap:14px;
+  --tall:2.75;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--black);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{color:var(--white);font:400 18px/1.5 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:auto}
+ul{list-style:none}
+a{color:inherit;text-decoration:none}
+small{display:inline-block;font-size:inherit;color:var(--grey)}
+:focus-visible{outline:2px solid var(--white);outline-offset:2px;border-radius:4px}
+::selection{background:var(--white);color:var(--black)}
+
+/* icons, top right */
+nav{position:absolute;z-index:1;top:14px;right:calc(var(--side) - 10px);display:flex}
+nav a{padding:10px;transition:opacity .2s}
+nav a:hover{opacity:.6}
+nav svg{display:block;width:26px;height:26px;fill:currentColor}
+nav .line{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
+
+/* hi */
+header{padding:max(66px,calc(var(--u)*7.2)) var(--side) 0;text-align:center}
+h1,footer>a{font-weight:500;letter-spacing:-.062em}
+h1{font-size:calc(var(--u)*12);line-height:1.04}
+h1 small,h2,header p{font-size:clamp(17px,calc(var(--u)*1.5),27px);font-weight:400;line-height:1.5;letter-spacing:-.005em}
+h1 small{display:block}
+header p{margin-top:calc(var(--u)*1.1);text-wrap:balance}
+header p a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}
+header p a:hover{text-decoration-thickness:2px}
+
+/* the pages of bunker. script.js picks them up and lays them down */
+main{padding:0 max(var(--side),50% - 852px);overflow-x:clip}
+.hand{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:44px var(--gap);margin-top:calc(var(--u)*24)}
+.hand li{transform-origin:50% 0}
+.hand.moving li{will-change:transform}
+.hand li>*{display:block;transition:transform .5s cubic-bezier(.2,1.3,.3,1)}
+.hand img{aspect-ratio:1/var(--tall);object-fit:cover;object-position:0 0;border-radius:12px;background:#fafafa;box-shadow:0 0 28px #0005;transition:object-position .8s cubic-bezier(.2,.8,.2,1)}
+.hand span{display:block;margin-top:14px;transition:opacity .3s}
+.hand:not(.flat) span{opacity:0}
+
+/* pull a card up a bit, the ones next to it make room */
+@media(hover:hover){
+  .hand:not(.flat) li:is(:hover,:focus-within)>*{transform:translateY(-34px)}
+  .hand:not(.flat) li:hover+li>*{transform:translateX(12px)}
+  .hand:not(.flat) li:has(+li:hover)>*{transform:translateX(-8px)}
+  .hand a:hover span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}
+}
+
+/* nothing shows until script.js has the cards. if it never comes, they show up anyway */
+.hand:not(.ready){animation:late 0s 3s both}
+@keyframes late{from{visibility:hidden}}
+@media(scripting:none){.hand:not(.ready){animation:none;margin-top:calc(var(--u)*7)}}
+
+.screens{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--gap);margin-top:96px}
+.screens figure{grid-column:span 4;display:flex;flex-direction:column}
+.screens figure+figure{grid-column:span 2}
+.screens picture{flex:1;min-height:0;position:relative}
+.screens img{border-radius:14px}
+.screens figure+figure img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:0 0}
+.screens figcaption{margin-top:14px}
+
+/* say hi */
+footer{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:var(--side);text-align:center}
+h2{color:var(--grey)}
+footer>a{font-size:calc(var(--u)*9);line-height:1.12;padding-bottom:.08em;background:linear-gradient(currentColor,currentColor) 0 94%/0 .034em no-repeat;transition:background-size .6s cubic-bezier(.16,1,.3,1)}
+footer>a:hover{background-size:100% .034em}
+button,.button{min-width:114px;height:48px;padding:0 24px;margin-top:max(18px,calc(var(--u)*1.6));border:0;border-radius:99px;background:var(--white);color:#000;font:500 16px/48px Geist,system-ui,sans-serif;letter-spacing:0;cursor:pointer;transition:background .2s}
+button:hover,.button:hover{background:#fff}
+button:active,.button:active{background:#cfcfcd}
+
+@media(max-width:1000px){
+  :root{--u:min(1.35vw,1.6vh);--tall:2.4}
+  .hand{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  :root{--u:1.53vw;--side:20px;--gap:12px}
+  body{font-size:17px}
+  header{padding-top:max(74px,13vh);padding-top:max(74px,13svh)}
+  .hand,.screens{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px var(--gap)}
+  .screens{margin-top:30px}
+  .screens figure,.screens figure+figure{grid-column:auto;display:block}
+  .screens img,.screens figure+figure img{position:static;height:auto;aspect-ratio:1/var(--tall);object-fit:cover;object-position:0 0;border-radius:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+  .hand{margin-top:calc(var(--u)*7)}
+}

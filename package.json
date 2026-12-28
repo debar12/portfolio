@@ -1,0 +1,9 @@
+{
+  "name": "portfolio",
+  "private": true,
+  "license": "UNLICENSED",
+  "scripts": {
+    "preview": "python3 -m http.server 4120 --bind 127.0.0.1 --directory site",
+    "deploy": "npx wrangler@4 deploy"
+  }
+}
